@@ -377,8 +377,7 @@ def extract_url():
         data = scrape_item(url)
         data['success'] = True
         return jsonify(data)
-    except Exception as e:
-        print(f"URL extraction error: {e}")
+    except Exception:
         return jsonify({'success': False, 'name': None, 'price': None, 'brand': None,
                         'description': None, 'currency': None, 'image_url': None})
 

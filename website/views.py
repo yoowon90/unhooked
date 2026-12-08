@@ -442,8 +442,7 @@ def fetch_url_info():
         item_data_dict = scrape_item(url)
         item_data_dict['success'] = True
         return jsonify(item_data_dict)
-    except Exception as e:
-        print(f"Error fetching URL info: {e}")
+    except Exception:
         return jsonify({'success': True, 'name': None, 'price': None,
                         'brand': None, 'description': None,
                         'currency': None, 'image_url': None})

@@ -1,3 +1,4 @@
+import logging
 import os
 from flask import Flask
 from flask_sqlalchemy import SQLAlchemy
@@ -21,6 +22,7 @@ limiter = Limiter(key_func=get_remote_address, default_limits=[], storage_uri='m
 def create_app():
     # initialize the Flask app
     app = Flask(__name__)
+    app.logger.getChild('url_extraction').setLevel(logging.INFO)
     # Load base configuration first
     app.config.from_object(Config)
 
